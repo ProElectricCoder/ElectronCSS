@@ -36,7 +36,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test test/cubic-gradient.test.js test/package.test.js"
   },
   "engines": { "node": ">=18" },
   "devDependencies": {
