@@ -1,0 +1,45 @@
+{
+  "name": "@proelectriccoder/electroncss",
+  "version": "1.0.0",
+  "description": "Eased CSS gradients (CubicGradient) and seeded SVG flame backgrounds (FireStorm). Zero dependencies, plain ES modules.",
+  "type": "module",
+  "license": "MIT",
+  "author": "ProElectricCoder",
+  "homepage": "https://proelectriccoder.pages.dev/ElectronCSS/Docs/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ProElectricCoder/electroncss.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ProElectricCoder/electroncss/issues"
+  },
+  "keywords": ["css", "gradient", "easing", "linear-gradient", "svg", "background", "webgl-free", "electroncss"],
+  "sideEffects": false,
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./min": { "types": "./index.d.ts", "default": "./index.min.js" },
+    "./cubic-gradient": { "types": "./CubicGradient.d.ts", "default": "./CubicGradient.js" },
+    "./cubic-gradient.min": { "types": "./CubicGradient.d.ts", "default": "./CubicGradient.min.js" },
+    "./fire-storm": { "types": "./FireStorm.d.ts", "default": "./FireStorm.js" },
+    "./fire-storm.min": { "types": "./FireStorm.d.ts", "default": "./FireStorm.min.js" },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js", "index.min.js", "index.d.ts",
+    "CubicGradient.js", "CubicGradient.min.js", "CubicGradient.d.ts",
+    "FireStorm.js", "FireStorm.min.js", "FireStorm.d.ts",
+    "LICENSE", "README.md", "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": { "node": ">=18" },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

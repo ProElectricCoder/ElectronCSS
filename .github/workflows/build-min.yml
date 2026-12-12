@@ -1,0 +1,37 @@
+name: Rebuild minified files
+# When a readable source changes (for example when the site syncs it in), regenerate the .min.js files
+# and commit them, so the readable and minified versions can never drift apart.
+on:
+  push:
+    branches: [main]
+    paths:
+      - CubicGradient.js
+      - FireStorm.js
+      - index.js
+      - scripts/build.mjs
+permissions:
+  contents: write
+concurrency:
+  group: build-min
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Commit regenerated files
+        run: |
+          git diff --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -am "Rebuild minified files"
+          git pull --rebase origin main
+          git push
